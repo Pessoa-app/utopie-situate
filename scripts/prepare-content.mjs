@@ -138,8 +138,14 @@ function walkText(node, fn, skip) {
 // Quarta di copertina: al posto del solo logo Pessoa, la barra loghi del colophon (Pessoa · Regione Campania).
 const LOGHI_QUARTA = '<img src="assets/footer-loghi-senza-diarc.png" alt="Pessoa Luna Park · Regione Campania — Progetto realizzato con il contributo della Regione Campania, Direzione Generale Governo del Territorio, ai sensi della Legge Regionale 19/2019" style="width: 100%; height: auto; display: block; align-self: stretch;">';
 
+// Le tavole fotografiche a piena pagina nel sorgente sono <image-slot> (componente di Claude Design): diventano <img>.
+const SLOT_RE = /<image-slot\b[^>]*?\bsrc="([^"]+)"[^>]*?(?:\bplaceholder="([^"]*)")?[^>]*>\s*<\/image-slot>/g;
+function slotsToImg(html) {
+  return html.replace(SLOT_RE, (_, s, alt = '') => `<img src="${s}" alt="${alt}" style="width: 100%; height: 100%; object-fit: cover; display: block;">`);
+}
+
 function transformPage(p, imgInfo) {
-  let src = p.html;
+  let src = slotsToImg(p.html);
   if (p.label === 'Quarta di copertina') {
     src = src.replace(/<img[^>]*src="assets\/pessoa-logo\.svg"[^>]*>/, LOGHI_QUARTA);
     if (!src.includes('footer-loghi')) throw new Error('quarta: logo Pessoa non trovato');
@@ -345,7 +351,10 @@ function transformPage(p, imgInfo) {
 
 // ---------- esecuzione ----------
 const imgInfo = {};
-for (const i of include) for (const im of pages[i].images) usedImages.add(im.src);
+for (const i of include) {
+  for (const im of pages[i].images) usedImages.add(im.src);
+  for (const m of pages[i].html.matchAll(SLOT_RE)) usedImages.add(m[1]);
+}
 let done = 0;
 for (const src of usedImages) {
   imgInfo[src] = await convertImage(src);

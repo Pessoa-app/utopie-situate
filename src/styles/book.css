@@ -153,6 +153,24 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-flow #quarta > img { margin-top: 28px; }
 /* i «vuoti elastici» delle aperture di capitolo: sul telefono restano un respiro fra occhielli e titolo */
 .m-flow .page > [style="flex: 1 1 0%;"] { min-height: 8mm; }
+/* colonne «1fr 1fr»: dividono davvero a metà, anche con una citazione lunga accanto */
+.m-flow .page [style*="display: grid"]:not([data-game]) > * { min-width: 0; }
+/* «Muovete il dito» (p. 120): i cerchi tengono la loro misura, ridotta allo schermo */
+.m-flow [data-game="rings"] > .w-mm:not(.rings-start) { width: min(100%, 118mm) !important; height: auto !important; aspect-ratio: 1; }
+.m-flow [data-game="rings"] > .rings-start { width: 16mm !important; height: 16mm !important; }
+/* niente pagine «a schermo intero» vuote: ogni pagina è alta quanto il suo contenuto */
+.m-flow .panel:not(:has(.k-spread-l)):not(:has(.k-game)) { min-height: 0; }
+.m-flow .page:not(.k-spread-l):not(.k-game) { min-height: 0; }
+.m-flow .panel:has(#copertina), .m-flow #copertina { min-height: 100svh; }
+/* nel flusso niente si comprime: ogni blocco tiene la sua altezza */
+.m-flow .page[style*="flex-direction: column"] > * { flex-shrink: 0; }
+/* i vuoti elastici che contengono qualcosa (es. il cruscotto del tabellone) prendono l'altezza del contenuto */
+.m-flow .page[style*="flex-direction: column"] > [style*="flex: 1 1 0%"]:not(:empty) { flex: none !important; }
+/* le foto «a riempire» (alte 100% del riquadro) prendono la loro proporzione */
+.m-flow .page img[style*="height: 100%"]:not(.spread-img img) { height: auto !important; aspect-ratio: auto; }
+.m-flow .page :not(.spread-img):has(> img[style*="height: 100%"]) { min-height: auto !important; height: auto !important; flex: none !important; }
+/* didascalia subito sotto un titolo grande (pp. 95, 104): un filo d'aria */
+.m-flow .page [data-rise]:not(img) + p { margin-top: 10px !important; }
 /* fogli da disegno: spazio per disegnare e per i bottoni, sotto le scritte */
 .m-flow .page .sketch-box { min-height: 240px !important; padding-bottom: 46px !important; }
 @media (max-width: 599px) {
@@ -163,6 +181,9 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
   .m-flow .page [style*="grid-template-columns: 1fr 66mm"] > img,
   .m-flow .page [style*="grid-template-columns: 1fr 58mm"] > img,
   .m-flow .page [style*="grid-template-columns: 1fr 30mm"] > img { max-width: 100%; height: auto !important; justify-self: center; }
+  /* didascalia + citazione (p. 41 e simili): una sotto l'altra */
+  .m-flow .page [style*="grid-template-columns: 1fr 1fr"][style*="align-items: end"] { grid-template-columns: minmax(0, 1fr) !important; row-gap: 5mm; }
+  .m-flow .page [style*="grid-template-columns: 1fr 1fr"][style*="align-items: end"] > * { width: auto !important; height: auto !important; }
   .m-flow .page [style*="grid-template-columns: repeat(4"]:not([data-game]),
   .m-flow .page [style*="grid-template-columns: repeat(5"]:not([data-game]) { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
 }
