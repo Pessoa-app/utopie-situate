@@ -135,7 +135,34 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-flow .page [style*="grid-template-columns: repeat"]:not([data-game]) > * { min-width: 0; }
 .m-flow .page [style*="display: flex"]:not([style*="column"]):not([data-game]) { flex-wrap: wrap; }
 .m-flow .page .sketch-box { width: auto !important; max-width: 100%; }
+/* telefono: i poster «appoggiati» di sbieco tornano nel flusso, sotto il testo, invece di coprirlo */
+.m-flow .page img[style*="position: absolute"]:not([style*="height: 100%"]):not(.spread-img img) {
+  position: relative !important; inset: auto !important; display: block;
+  width: min(78%, 300px) !important; height: auto !important; object-fit: contain !important;
+  margin: 8mm auto 4mm !important;
+}
+/* griglie e colonne ad altezza fissa (pagina 175×245) crescono con il contenuto */
+.m-flow .page [style*="min-height: 0"]:not(.sketch-box):not([data-game]):not([data-game] *) { min-height: auto !important; }
+.m-flow .page [style*="grid-template-rows"]:not([data-game]):not([data-game] *) { grid-template-rows: none !important; grid-auto-rows: auto; }
+/* «Mettete i baffi su dieci cose»: le caselle crescono col testo (i baffi sono salvati per casella) */
+.m-flow [data-game="baffi"] { aspect-ratio: auto !important; }
+.m-flow [data-game="baffi"] [style*="grid-template-rows"] { grid-template-rows: none !important; grid-auto-rows: minmax(110px, auto); min-height: auto !important; }
+/* pagine a righe (titolo verticale + colonna): il piede va a capo e non ruba larghezza al testo */
+.m-flow .page[style*="display: flex"]:not([style*="column"]) { flex-wrap: wrap; }
+.m-flow .page > .folio { flex: 0 0 100%; }
+.m-flow #quarta > img { margin-top: 28px; }
+/* i «vuoti elastici» delle aperture di capitolo: sul telefono restano un respiro fra occhielli e titolo */
+.m-flow .page > [style="flex: 1 1 0%;"] { min-height: 8mm; }
+/* fogli da disegno: spazio per disegnare e per i bottoni, sotto le scritte */
+.m-flow .page .sketch-box { min-height: 240px !important; padding-bottom: 46px !important; }
 @media (max-width: 599px) {
+  /* immagine + colonna di testo affiancate: sul telefono una sotto l'altra */
+  .m-flow .page [style*="grid-template-columns: 1fr 66mm"],
+  .m-flow .page [style*="grid-template-columns: 1fr 58mm"],
+  .m-flow .page [style*="grid-template-columns: 1fr 30mm"] { grid-template-columns: minmax(0, 1fr) !important; row-gap: 6mm; margin-top: 8mm; }
+  .m-flow .page [style*="grid-template-columns: 1fr 66mm"] > img,
+  .m-flow .page [style*="grid-template-columns: 1fr 58mm"] > img,
+  .m-flow .page [style*="grid-template-columns: 1fr 30mm"] > img { max-width: 100%; height: auto !important; justify-self: center; }
   .m-flow .page [style*="grid-template-columns: repeat(4"]:not([data-game]),
   .m-flow .page [style*="grid-template-columns: repeat(5"]:not([data-game]) { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
 }
