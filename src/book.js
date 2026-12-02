@@ -98,8 +98,9 @@ export function createBook({ onChange }) {
   function measure() {
     const vw = innerWidth, vh = innerHeight;
     let s = 1;
-    if (mode === 'spread') s = Math.min((vw * 0.985) / (2 * PW), (vh * 0.97) / PH);
-    else if (mode === 'single') s = Math.min((vw * 0.97) / PW, (vh * 0.97) / PH);
+    // un margine intorno al volume, così i bordi del libro restano visibili
+    if (mode === 'spread') s = Math.min((vw * 0.92) / (2 * PW), (vh * 0.86) / PH);
+    else if (mode === 'single') s = Math.min((vw * 0.9) / PW, (vh * 0.86) / PH);
     html.style.setProperty('--s', s.toFixed(4));
     const col = Math.min(vw, 720) - 44;
     html.style.setProperty('--down', (col / (PW - 98.3)).toFixed(4));

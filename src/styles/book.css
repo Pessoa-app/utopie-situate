@@ -71,9 +71,15 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-spread .al-l:not(.k-spread-l) .pagebox::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.05), transparent); }
 .m-spread .al-r:not(.k-spread-r) .pagebox::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.06), transparent); }
 .m-book [data-game] { touch-action: none; }
-/* doppie fotografiche: al vivo su tutto lo schermo */
-.m-spread .panel.k-spread-l .pagebox, .m-spread .panel.k-spread-r .pagebox { inset: 0; width: 100%; height: 100%; translate: none; }
-.m-spread .panel.k-spread-l .page, .m-spread .panel.k-spread-r .page { width: 100%; height: 100%; transform: none; }
+/* il libro appoggiato sul tavolo: fuori dalle pagine un fondo neutro, i bordi del volume si vedono */
+.m-book { --desk: #E9E7E2; }
+.m-book #book { background: var(--desk); }
+.m-book .panel { background: transparent; }
+.m-book .pagebox { background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 22px 44px -20px rgba(0,0,0,.38); }
+/* sulla pagina sinistra le immagini che escono dal margine destro proseguono sulla pagina accanto, come nell'impaginato;
+   in alto, in basso e sui bordi esterni restano rifilate */
+.m-spread .panel.al-l:not(.k-spread-l) { contain: layout; z-index: 2; }
+.m-spread .al-l:not(.k-spread-l) .page { overflow: visible !important; clip-path: inset(0 -80mm 0 0); }
 
 /* foglio che gira */
 .leaf { position: absolute; top: 0; height: 100%; width: 50%; transform-style: preserve-3d; z-index: 20; will-change: transform; }

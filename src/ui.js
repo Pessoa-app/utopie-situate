@@ -45,10 +45,11 @@ export function initUI(book) {
   function onChange({ mode, view }) {
     const [a, b] = view;
     const L = meta[a], R = meta[b ?? a];
-    chrome.style.setProperty('--ink-l', mode === 'spread' ? L.ink : R.ink);
-    chrome.style.setProperty('--ink-r', R.ink);
+    // nel libro i comandi stanno sul fondo neutro intorno alle pagine: sempre neri
+    const desk = mode !== 'flow';
+    chrome.style.setProperty('--ink-l', desk ? '#000' : L.ink);
+    chrome.style.setProperty('--ink-r', desk ? '#000' : R.ink);
     chrome.style.setProperty('--bar', R.bg);
-    if (mode !== 'spread') chrome.style.setProperty('--ink-l', L.ink);
     const label = (m) => (m.page != null ? m.page : m.index === 0 ? 'Copertina' : 'Quarta');
     const txt = b != null ? `p. ${L.page}–${R.page}` : L.page != null ? `p. ${L.page}` : label(L);
     $('#pgnum').textContent = txt;
@@ -64,7 +65,7 @@ export function initUI(book) {
     if (mode !== 'flow') live.textContent = `${txt} — ${L.label}`;
     tocCurrent(L.chapter);
     riqPlacers.forEach((f) => f());
-    document.querySelector('meta[name="theme-color"]').content = L.bg;
+    document.querySelector('meta[name="theme-color"]').content = desk ? '#E9E7E2' : L.bg;
   }
 
   // ───────── interfaccia che si ritira ─────────
