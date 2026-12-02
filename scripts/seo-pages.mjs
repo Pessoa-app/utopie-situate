@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE = (process.env.SITE_URL || 'https://utopiesituate.pessoalunapark.it').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://utopiesituate.collettivopessoa.it').replace(/\/$/, '');
 const book = JSON.parse(fs.readFileSync('src/generated/book.json', 'utf8'));
 const pages = JSON.parse(fs.readFileSync('content/pages.json', 'utf8'));
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

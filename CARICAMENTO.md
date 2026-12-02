@@ -1,4 +1,4 @@
-# Come pubblicare il sito su utopiesituate.pessoalunapark.it
+# Come pubblicare il sito su utopiesituate.collettivopessoa.it
 
 Il sito è **statico**: basta copiare il **contenuto** della cartella `dist/` nella cartella del sottodominio.
 Non servono database, PHP o altro.
@@ -12,10 +12,10 @@ npm run build
 ```
 
 La build si ferma da sola se il testo di una pagina non coincide con `pages.json`.
-Se il sottodominio sarà diverso da `utopiesituate.pessoalunapark.it`, indicatelo:
+Se il sottodominio sarà diverso da `utopiesituate.collettivopessoa.it`, indicatelo:
 
 ```bash
-SITE_URL=https://indirizzo-scelto.pessoalunapark.it npm run build
+SITE_URL=https://indirizzo-scelto.collettivopessoa.it npm run build
 ```
 
 (serve solo per i link di condivisione: anteprima social, sitemap).
@@ -25,7 +25,7 @@ SITE_URL=https://indirizzo-scelto.pessoalunapark.it npm run build
 Nel pannello dell'hosting (cPanel, Plesk, pannello Aruba / Register / SiteGround…):
 
 1. **Domini → Sottodomini → Crea**: nome `utopiesituate`, dominio `pessoalunapark.it`.
-2. Il pannello propone una cartella (per esempio `public_html/utopiesituate` oppure `utopiesituate.pessoalunapark.it/`). Annotatela.
+2. Il pannello propone una cartella (per esempio `public_html/utopiesituate` oppure `utopiesituate.collettivopessoa.it/`). Annotatela.
 3. Attivate il certificato **SSL / HTTPS** gratuito (Let's Encrypt) per il sottodominio, se il pannello non lo fa da solo.
 
 ## 2a. Caricare con il File Manager (il modo più semplice)
@@ -47,9 +47,9 @@ Nel pannello dell'hosting (cPanel, Plesk, pannello Aruba / Register / SiteGround
 
 ## 3. Controllare
 
-- `https://utopiesituate.pessoalunapark.it/` → copertina del libro.
-- `https://utopiesituate.pessoalunapark.it/#p-42` → apre la p. 42.
-- `https://utopiesituate.pessoalunapark.it/capitolo-2021/` → porta al capitolo 2021 (pagina pensata per la condivisione e per i motori di ricerca).
+- `https://utopiesituate.collettivopessoa.it/` → copertina del libro.
+- `https://utopiesituate.collettivopessoa.it/#p-42` → apre la p. 42.
+- `https://utopiesituate.collettivopessoa.it/capitolo-2021/` → porta al capitolo 2021 (pagina pensata per la condivisione e per i motori di ricerca).
 - Il bottone **PDF** in alto a destra scarica `Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf`: il nome del file riporta titolo, autrice, editore, anno e licenza CC BY 4.0.
 - Per l'anteprima social, incollate l'indirizzo in https://www.opengraph.xyz/ oppure nel debugger di Facebook.
 
