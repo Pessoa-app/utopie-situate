@@ -402,7 +402,10 @@ for (const [from, to] of fontFiles) fs.copyFileSync(path.join(ROOT, 'node_module
 // PDF
 // nome del file scaricato: titolo, autrice, editore, anno e licenza d'uso
 const pdfDst = path.join(PUB, 'Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf');
-if (!fs.existsSync(pdfDst)) fs.copyFileSync(path.join(ROOT, 'pdf/utopie-situate-web.pdf'), pdfDst);
+const pdfSrc = path.join(ROOT, 'pdf/utopie-situate-web.pdf');
+// ricopia se il PDF sorgente è cambiato (dimensione o data diverse)
+const same = fs.existsSync(pdfDst) && ((a, b) => a.size === b.size && a.mtimeMs <= b.mtimeMs)(fs.statSync(pdfSrc), fs.statSync(pdfDst));
+if (!same) fs.copyFileSync(pdfSrc, pdfDst);
 
 fs.writeFileSync(path.join(OUT_GEN, 'pages.html'), out.map((p) => p.html).join('\n'));
 fs.writeFileSync(path.join(OUT_GEN, 'book.json'), JSON.stringify({

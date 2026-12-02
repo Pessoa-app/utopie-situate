@@ -39,7 +39,7 @@ Segnalati dal controllo ma **non** refusi: le testatine ripetute («INDICE / ind
 
 Su richiesta dell'autrice, nell'edizione web «Dopo» (Angri) segue subito «Prima»: le due pagine sono affiancate nella doppia pagina 14–15.
 
-| Pagina | Libro / PDF | Web |
+| Pagina | Libro (prima) | Web e PDF |
 |---|---|---|
 | Prima | p. 14 | p. 14 |
 | Dopo | p. 18 | p. 15 |
@@ -48,5 +48,5 @@ Su richiesta dell'autrice, nell'edizione web «Dopo» (Angri) segue subito «Pri
 | Il turno della sera | p. 17 | p. 18 |
 
 Cambia solo il numero di pagina nel piede; i testi sono identici. Nessun rimando interno punta a queste pagine.
-**Da fare nel libro:** il PDF scaricabile ha ancora l'ordine vecchio. Se lo spostamento vale anche per la stampa, va rifatto il PDF.
+**PDF scaricabile:** riordinato come il sito (3 dicembre 2026): «Dopo» è ora la p. 15 e le pagine del cantiere sono 16–18; i quattro numeri di pagina nel piede sono stati riscritti con lo stesso carattere. Il PDF con l'ordine originale resta nella cronologia git (commit 4a0f53b). **Da decidere per la stampa:** se lo spostamento vale anche per il libro stampato.
 Lo scostamento è dichiarato in `scripts/order.mjs`.
