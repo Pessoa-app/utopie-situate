@@ -65,11 +65,25 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-book .al-r .pagebox { left: 0; }
 .m-book .al-c .pagebox { left: 50%; translate: -50% -50%; }
 .m-book .page { width: var(--PW); height: var(--PH); transform: scale(var(--s)); transform-origin: 0 0; overflow: hidden; }
-/* piega del dorso, appena accennata */
-.m-spread .al-l:not(.k-spread-l) .pagebox::after,
-.m-spread .al-r:not(.k-spread-r) .pagebox::after { content: ''; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; }
-.m-spread .al-l:not(.k-spread-l) .pagebox::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.05), transparent); }
-.m-spread .al-r:not(.k-spread-r) .pagebox::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.06), transparent); }
+/* piega del dorso: un'unica ombra sopra entrambe le pagine, così si piegano anche le immagini a cavallo
+   (poster, doppie fotografiche). Più scura al centro, con un filo di luce dove la carta risale. */
+.m-spread #book::after {
+  content: ''; position: absolute; z-index: 10; pointer-events: none;
+  left: 50%; top: 50%; translate: -50% -50%;
+  width: calc(var(--PW) * var(--s) * 0.2); height: calc(var(--PH) * var(--s));
+  background:
+    linear-gradient(to right,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.025) 22%, rgba(0,0,0,.07) 38%, rgba(0,0,0,.16) 46%,
+      rgba(0,0,0,.26) 49.6%, rgba(0,0,0,.30) 50%, rgba(0,0,0,.22) 50.6%,
+      rgba(0,0,0,.12) 54%, rgba(0,0,0,.05) 62%, rgba(0,0,0,.02) 78%, rgba(0,0,0,0) 100%),
+    linear-gradient(to right,
+      rgba(255,255,255,0) 30%, rgba(255,255,255,.10) 41%, rgba(255,255,255,0) 47%,
+      rgba(255,255,255,0) 53%, rgba(255,255,255,.08) 59%, rgba(255,255,255,0) 70%);
+  transition: opacity .25s ease;
+}
+/* copertina e quarta stanno da sole: niente piega; mentre il foglio gira la piega la disegna il foglio stesso */
+.m-spread #book:has(.panel.show.pos-c)::after,
+.m-spread #book:has(.leaf, .panel.peel)::after { opacity: 0; }
 .m-book [data-game] { touch-action: none; }
 /* il libro appoggiato sul tavolo: fuori dalle pagine un fondo neutro, i bordi del volume si vedono */
 .m-book { --desk: #E9E7E2; }
