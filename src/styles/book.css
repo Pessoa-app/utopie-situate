@@ -85,6 +85,10 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-spread #book:has(.panel.show.pos-c)::after,
 .m-spread #book:has(.leaf, .panel.peel)::after { opacity: 0; }
 .m-book [data-game] { touch-action: none; }
+/* respiro tra le ultime righe (o la didascalia in basso) e il piede di pagina:
+   il piede scende di 2 mm e la gabbia del testo si chiude 3 mm prima (da ~1 mm a almeno ~3,5 mm di stacco) */
+.m-book .page .folio { bottom: 6mm !important; }
+.m-book .page[style*="padding: 13mm"] { padding-bottom: 16mm !important; }
 /* il libro appoggiato sul tavolo: fuori dalle pagine un fondo neutro, i bordi del volume si vedono */
 .m-book { --desk: #E9E7E2; }
 .m-book #book { background: var(--desk); }
