@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+# generati dalla build (scripts/prepare-content.mjs)
+src/generated/
+public/img/
+public/fonts/
+public/*.pdf

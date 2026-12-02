@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it" class="m-flow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utopie Situate — Pessoa Luna Park</title>
+<meta name="description" content="Utopie Situate. Piccole utopie situate e giochi a tempo nello spazio pubblico. Quattro edizioni di una design jam urbana firmata Pessoa Luna Park. Parole di Azzurra M. Galeota. Edizione web, CC BY 4.0.">
+<meta name="theme-color" content="#FFDD00">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Utopie Situate">
+<meta property="og:description" content="Piccole utopie situate e giochi a tempo nello spazio pubblico. Quattro edizioni di una design jam urbana firmata Pessoa Luna Park.">
+<meta property="og:locale" content="it_IT">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode.it">
+<link rel="preload" href="/fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Sceglie la modalità prima del primo disegno, per evitare salti.
+  (function () {
+    var PW = 661.42, PH = 925.98, d = document.documentElement, pref = 'auto';
+    try { pref = localStorage.getItem('us:view') || 'auto'; } catch (e) {}
+    var vw = innerWidth, vh = innerHeight, m = 'flow';
+    var sSp = Math.min(vw / (2 * PW), vh * 0.97 / PH), sSi = Math.min(vw * 0.97 / PW, vh * 0.97 / PH);
+    if (pref !== 'flow') {
+      if (vw >= vh * 1.05 && sSp >= (pref === 'page' ? 0.45 : 0.7)) m = 'spread';
+      else if (sSi >= (pref === 'page' ? 0.45 : 0.7)) m = 'single';
+    }
+    d.className = 'js m-' + m + (m === 'flow' ? '' : ' m-book');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.className += ' anim';
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#book">Vai al libro</a>
+<main id="book" aria-label="Utopie Situate — il libro">
+<!--PAGES-->
+</main>
+
+<div id="chrome" aria-label="Navigazione del libro">
+  <button id="btn-index" class="ch ch-tl" type="button" aria-expanded="false" aria-controls="toc"><span class="sign" aria-hidden="true">§</span> Indice</button>
+  <div class="ch ch-tr">
+    <span id="pgnum" aria-live="off"></span>
+    <a id="btn-pdf" href="Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf" download="Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf" type="application/pdf">PDF&nbsp;↓</a>
+  </div>
+  <button class="edge prev" type="button" aria-label="Pagina precedente"><span aria-hidden="true">‹</span></button>
+  <button class="edge next" type="button" aria-label="Pagina successiva"><span aria-hidden="true">›</span></button>
+  <div id="progress" role="progressbar" aria-label="Avanzamento nel libro" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+</div>
+
+<aside id="toc" aria-label="Indice" hidden>
+  <div class="toc-head">
+    <div>
+      <div class="toc-kicker">Indice</div>
+      <div class="toc-title">Utopie Situate</div>
+    </div>
+    <button class="toc-close" type="button" aria-label="Chiudi l’indice">×</button>
+  </div>
+  <ol class="toc-list"></ol>
+  <div class="toc-foot">
+    <fieldset class="toc-view">
+      <legend>Vista</legend>
+      <label><input type="radio" name="view" value="auto"> Automatica</label>
+      <label><input type="radio" name="view" value="page"> Pagina</label>
+      <label><input type="radio" name="view" value="flow"> Testo</label>
+    </fieldset>
+    <a class="toc-pdf" href="Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf" download="Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf" type="application/pdf">Scarica il PDF ↓</a>
+    <p class="toc-lic">© 2026 Pessoa Luna Park APS · <a href="https://creativecommons.org/licenses/by/4.0/legalcode.it" rel="license">CC BY 4.0</a></p>
+  </div>
+</aside>
+<div id="scrim" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-labelledby="sheet-label" hidden>
+  <div class="sheet-label" id="sheet-label"></div>
+  <div class="sheet-body"></div>
+  <button class="sheet-close" type="button" aria-label="Chiudi">×</button>
+</div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Immagine a schermo intero" hidden>
+  <img alt="">
+  <p class="lb-cap"></p>
+  <button class="lb-close" type="button" aria-label="Chiudi">×</button>
+</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
