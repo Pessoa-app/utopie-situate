@@ -106,6 +106,15 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-flow .spread-hint { position: absolute; right: 16px; bottom: 18px; font: 700 10px/1 'Archivo', sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.55); padding: 6px 8px; border-radius: 2px; pointer-events: none; transition: opacity .4s; }
 .m-flow [data-game] { flex: none !important; aspect-ratio: 1 / 1.05; }
 .m-flow .page.k-game { display: flex !important; }
+/* niente deve uscire dallo schermo del telefono: griglie a più colonne, righe affiancate, fogli da disegno */
+.m-flow body { overflow-x: clip; }
+.m-flow .page [style*="grid-template-columns: repeat"]:not([data-game]) > * { min-width: 0; }
+.m-flow .page [style*="display: flex"]:not([style*="column"]):not([data-game]) { flex-wrap: wrap; }
+.m-flow .page .sketch-box { width: auto !important; max-width: 100%; }
+@media (max-width: 599px) {
+  .m-flow .page [style*="grid-template-columns: repeat(4"]:not([data-game]),
+  .m-flow .page [style*="grid-template-columns: repeat(5"]:not([data-game]) { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; }
+}
 
 /* testo riflowato: corpi più grandi per i testi, titoli in proporzione allo schermo */
 .m-flow { --up: 1.42; --floor: 23px; }
