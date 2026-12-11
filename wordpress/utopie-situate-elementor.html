@@ -1,0 +1,84 @@
+<!-- Utopie Situate — blocco per collettivopessoa.it (widget HTML di Elementor).
+     Testi presi parola per parola dal libro (copertina e quarta). Stili tutti dentro .us-wp, non toccano il tema. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap');
+.us-wp{--y:#FFDD00;--k:#000;color:var(--k);font-family:'Bodoni Moda',Georgia,serif;max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,32px)}
+.us-wp *{box-sizing:border-box}
+.us-wp a{color:inherit}
+.us-wp .us-lbl{font:700 11px/1.2 'Archivo',sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.us-wp .us-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.us-wp .us-cover{display:block;text-decoration:none;background:var(--y);aspect-ratio:175/245;padding:9% 9% 8%;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.12),0 26px 50px -24px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.us-wp .us-cover:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 1px 2px rgba(0,0,0,.12),0 34px 60px -24px rgba(0,0,0,.5)}
+.us-wp .us-cover img{width:34%;height:auto;display:block}
+.us-wp .us-cover h2{font:400 clamp(44px,7.4vw,86px)/.86 'Bodoni Moda',serif;letter-spacing:-.01em;margin:auto 0 .32em;text-transform:uppercase;color:var(--k)}
+.us-wp .us-cover p{font-size:clamp(14px,1.6vw,18px);line-height:1.25;margin:0 0 auto;max-width:28ch}
+.us-wp .us-cover .us-by{margin-top:1.6em}
+.us-wp .us-cover .us-by em{display:block;font-size:clamp(17px,2vw,24px);margin-top:.15em}
+.us-wp .us-head{border-bottom:1.5px solid var(--k);padding-bottom:10px;margin-bottom:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.us-wp .us-desc p{font-size:clamp(17px,1.6vw,20px);line-height:1.45;margin:0 0 .9em}
+.us-wp .us-btns{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.us-wp .us-btn{font:700 12px/1 'Archivo',sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:16px 20px;border:1.5px solid var(--k);display:inline-flex;align-items:center;gap:10px;transition:background .2s,color .2s}
+.us-wp .us-btn.us-main{background:var(--k);color:#fff}
+.us-wp .us-btn.us-main:hover{background:var(--y);color:var(--k)}
+.us-wp .us-btn:not(.us-main):hover{background:var(--y)}
+.us-wp .us-note{font:600 11px/1.5 'Archivo',sans-serif;letter-spacing:.04em;opacity:.7;margin:10px 0 0}
+.us-wp .us-toc{margin-top:clamp(40px,6vw,72px)}
+.us-wp .us-toc ol{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:48px}
+.us-wp .us-toc li{break-inside:avoid;border-bottom:1px solid rgba(0,0,0,.18)}
+.us-wp .us-toc a{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;text-decoration:none;font-size:clamp(17px,1.5vw,19px);transition:background .2s,padding .2s}
+.us-wp .us-toc a:hover,.us-wp .us-toc a:focus-visible{background:var(--y);padding-left:10px;outline:none}
+.us-wp .us-toc a span{font:700 11px/1.9 'Archivo',sans-serif;letter-spacing:.09em}
+.us-wp .us-foot{margin-top:clamp(40px,6vw,72px);border-top:1.5px solid var(--k);padding-top:22px;display:grid;gap:18px}
+.us-wp .us-foot img{width:100%;max-width:720px;height:auto;display:block}
+.us-wp .us-foot p{font:600 12px/1.6 'Archivo',sans-serif;letter-spacing:.03em;margin:0}
+@media (max-width:760px){.us-wp .us-top{grid-template-columns:1fr}.us-wp .us-cover{max-width:380px}}
+@media (prefers-reduced-motion:reduce){.us-wp .us-cover,.us-wp .us-cover:hover{transition:none;transform:none}}
+</style>
+
+<section class="us-wp" lang="it" aria-labelledby="us-title">
+  <div class="us-top">
+    <a class="us-cover" href="https://utopiesituate.collettivopessoa.it/" aria-label="Apri il libro Utopie Situate">
+      <img src="https://utopiesituate.collettivopessoa.it/img/pessoa-logo.svg" alt="Pessoa">
+      <h2 id="us-title">Utopie<br>Situate</h2>
+      <p>Piccole utopie situate e giochi a tempo nello spazio pubblico. Quattro edizioni di una design jam urbana firmata Pessoa Luna Park.</p>
+      <div class="us-by"><span class="us-lbl">Parole di</span><em>Azzurra M. Galeota</em></div>
+    </a>
+
+    <div>
+      <div class="us-head us-lbl"><span>Monografia · edizione web</span><span>Pessoa Luna Park · 2026</span></div>
+      <div class="us-desc">
+        <p>Tra il 2020 e il 2026 Utopie Situate ha lanciato sfide urbane al limite dell'onirico, ha fatto in modo che persone con competenze diverse lavorassero insieme alla progettazione di prototipi da realizzare in città. Si è passati da un'idea rinnovata di parco culturale nell’anno del Covid, ai giochi urbani per il parco dei Ventaglieri a Napoli, alla plastica di scarto trasformata in rampe per l’accessibilità e, per finire, a un'idea di edicola ripensata come presidio di comunità. Tre giorni di design jam alla volta, tra Napoli, Angri, Matera, Favara e Belmonte Calabro.</p>
+        <p>Questo piccolo libro ostinatamente intermittente e bizzarro, non è un catalogo di progetti: è il diario di una pratica collettiva che ha l'ambizione di trasformare gli spazi abbandonati delle città in piccole utopie situate.</p>
+      </div>
+      <div class="us-btns">
+        <a class="us-btn us-main" href="https://utopiesituate.collettivopessoa.it/">Leggi e sfoglia online <span aria-hidden="true">→</span></a>
+        <a class="us-btn" href="https://utopiesituate.collettivopessoa.it/Utopie-Situate_Azzurra-M-Galeota_Pessoa-Luna-Park-2026_CC-BY-4.0.pdf" download>Scarica il PDF <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="us-note">Edizione web interattiva con giochi da fare con le mani · PDF 26 MB · Licenza CC BY 4.0</p>
+    </div>
+  </div>
+
+  <nav class="us-toc" aria-label="Indice di Utopie Situate">
+    <div class="us-head us-lbl"><span>Indice</span><span>Apri al capitolo</span></div>
+    <ol>
+      <li><a href="https://utopiesituate.collettivopessoa.it/apertura/">Apertura — Un salto nell’utopia <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/due-parole/">Due parole <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/intermezzo/">Intermezzo — Pessoa Luna Park <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/capitolo-2020/">I. 2020 — La maratona nel vuoto <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/capitolo-2021/">II. 2021 — I corpi nello spazio <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/digressione/">Digressione — Il progettista-atleta <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/capitolo-2022/">III. 2022 — L’appezzottamento <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/capitolo-2026/">IV. 2026 — L’edicola edition <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/metodo/">V. Il metodo <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/gioco/">Il gioco — da usare con le mani <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/epilogo/">Epilogo — Esercitarsi a morire <span>→</span></a></li>
+      <li><a href="https://utopiesituate.collettivopessoa.it/cronologia/">Apparati — Cronologia, glossario, note, bibliografia <span>→</span></a></li>
+    </ol>
+  </nav>
+
+  <footer class="us-foot">
+    <img src="https://utopiesituate.collettivopessoa.it/img/footer-loghi-senza-diarc-1280.webp" alt="Regione Campania, Pessoa Luna Park, Goodea" loading="lazy">
+    <p>Questa monografia e l’intero progetto Utopie Situate sono realizzati con il contributo della Regione Campania — Direzione Generale Governo del Territorio, ai sensi della Legge Regionale 19/2019. Partner tecnico: Goodea S.r.l.</p>
+    <p>© 2026 Pessoa Luna Park APS · La presente pubblicazione è distribuita con licenza Creative Commons Attribuzione 4.0 Internazionale (<a href="https://creativecommons.org/licenses/by/4.0/legalcode.it" rel="license">CC BY 4.0</a>).</p>
+  </footer>
+</section>
