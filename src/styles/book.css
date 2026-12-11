@@ -149,7 +149,12 @@ body { background: #fff; color: #000; -webkit-font-smoothing: antialiased; text-
 .m-flow [data-game="baffi"] [style*="grid-template-rows"] { grid-template-rows: none !important; grid-auto-rows: minmax(110px, auto); min-height: auto !important; }
 /* pagine a righe (titolo verticale + colonna): il piede va a capo e non ruba larghezza al testo */
 .m-flow .page[style*="display: flex"]:not([style*="column"]) { flex-wrap: wrap; }
-.m-flow .page > .folio { flex: 0 0 100%; }
+/* nelle pagine a colonna il piede non deve «crescere» in altezza: spingeva il contenuto fuori dalla pagina */
+.m-flow .page > .folio { flex: none; }
+.m-flow .page[style*="display: flex"]:not([style*="column"]) > .folio { flex: 0 0 100%; }
+/* titolo verticale (Intermezzo, Gioco): grandezza fissa e un margine, così non esce dal bordo */
+.m-flow .page > [style*="writing-mode: vertical-rl"] { --fit: .68 !important; padding-left: .3em; flex-shrink: 0; }
+.m-flow .page:has(> [style*="writing-mode: vertical-rl"]) > [style*="flex: 1 1 0%"] { min-width: 0; }
 .m-flow #quarta > img { margin-top: 28px; }
 /* i «vuoti elastici» delle aperture di capitolo: sul telefono restano un respiro fra occhielli e titolo */
 .m-flow .page > [style="flex: 1 1 0%;"] { min-height: 8mm; }
